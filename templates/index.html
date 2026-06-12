@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XGBoost Regression - Car Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <header class="header">
+        <div class="container">
+            <h1 class="title">XGBOOST REGRESSION</h1>
+            <p class="subtitle">Car Price Prediction using Extreme Gradient Boosting</p>
+            <p class="description">XGBoost builds decision trees sequentially where each new tree learns from previous prediction errors to improve prediction accuracy.</p>
+        </div>
+    </header>
+
+    <main class="main container">
+        <section class="model-card">
+            <div class="model-info">
+                <div class="info-item">
+                    <span class="info-label">Algorithm</span>
+                    <span class="info-value">XGBoost Regressor</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Dataset</span>
+                    <span class="info-value">Car Price Prediction Dataset</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Accuracy</span>
+                    <span class="info-value accuracy">99%</span>
+                </div>
+            </div>
+            <div class="model-features">
+                <span class="feature-tag">Engine Size</span>
+                <span class="feature-tag">Horse Power</span>
+                <span class="feature-tag">Curb Weight</span>
+            </div>
+        </section>
+
+        <section class="input-section">
+            <div class="input-card">
+                <div class="input-group">
+                    <label for="enginesize">Engine Size</label>
+                    <input type="number" id="enginesize" step="any" placeholder="e.g. 2.0">
+                </div>
+                <div class="input-group">
+                    <label for="horsepower">Horse Power</label>
+                    <input type="number" id="horsepower" step="any" placeholder="e.g. 200">
+                </div>
+                <div class="input-group">
+                    <label for="curbweight">Curb Weight</label>
+                    <input type="number" id="curbweight" step="any" placeholder="e.g. 3000">
+                </div>
+                <button id="predictBtn">Predict Car Price</button>
+            </div>
+        </section>
+
+        <section id="resultSection" class="result-section hidden">
+            <div class="result-card">
+                <span class="result-label">Predicted Car Price</span>
+                <span class="result-value" id="predictionValue">₹ 0.00</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
